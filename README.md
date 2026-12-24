@@ -5,9 +5,11 @@ continues on the next Mac. No accounts and no cloud: the Macs talk directly over
 
 ## Set up
 
-1. Run `scripts/build.sh`, then move `build/Keydeck.app` to Applications and open it. Choose **Main Mac**.
-2. Copy `build/Keydeck.zip` to each other Mac, unzip it, move it to Applications and open it. If macOS refuses,
-   use System Settings > Privacy & Security > **Open Anyway**. Choose **Receiver**.
+1. Run `./build.sh deploy` to build Keydeck, install it in Applications and open it. Choose **Main Mac**.
+2. Install it on each other Mac and choose **Receiver**. Either:
+   - turn on Remote Login there (System Settings > General > Sharing) and run `./build.sh deploy name.local`, or
+   - copy `build/Keydeck.zip` over, unzip it, move it to Applications and open it. If macOS refuses, use
+     System Settings > Privacy & Security > **Open Anyway**.
 3. Allow Accessibility on every Mac, and local network access if asked.
 4. On the main Mac, click **Pair** next to the other Mac, and confirm on both that the codes match.
 5. Drag the screens to match your desk.
@@ -42,6 +44,15 @@ Control also returns by itself when a receiver stops answering for about 2 secon
 Pairing uses a Curve25519 key exchange confirmed by a six-digit code on both screens. After that, each connection
 requires the shared secret (TLS 1.2, ECDHE-PSK with ChaCha20-Poly1305), which is kept in the keychain. What you type is
 never logged; a receiver only counts key presses while its screen is locked.
+
+## Build and update
+
+    ./build.sh                          # build and sign build/Keydeck.app and build/Keydeck.zip
+    ./build.sh deploy                   # build, then install and open it on this Mac
+    ./build.sh deploy mini.local ...    # the same, and on other Macs over SSH
+    ./build.sh clean                    # delete everything that was built
+
+Keep all Macs on the same version. Settings, pairings and permissions survive an update.
 
 ## Develop
 
