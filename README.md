@@ -1,65 +1,151 @@
+<div align="center">
+
+<img src="docs/icon.png" width="128" alt="Keydeck icon">
+
 # Keydeck
 
-Use one Mac's mouse and keyboard on your other Macs. Push the pointer past the edge of a screen and it
-continues on the next Mac. No accounts and no cloud: the Macs talk directly over your own network, encrypted.
+**One mouse and keyboard for all your Macs.**
 
-## Set up
+Push the pointer past the edge of your screen and carry on working on the next Mac.<br>
+No account. No cloud. Just your own network.
 
-1. Run `./build.sh deploy` to build Keydeck, install it in Applications and open it. Choose **Main Mac**.
-2. Install it on each other Mac and choose **Receiver**. Either:
-   - turn on Remote Login there (System Settings > General > Sharing) and run `./build.sh deploy name.local`, or
-   - copy `build/Keydeck.zip` over, unzip it, move it to Applications and open it. If macOS refuses, use
-     System Settings > Privacy & Security > **Open Anyway**.
-3. Allow Accessibility on every Mac, and local network access if asked.
-4. On the main Mac, click **Pair** next to the other Mac, and confirm on both that the codes match.
-5. Drag the screens to match your desk.
+![macOS 14 or later](https://img.shields.io/badge/macOS-14%2B-1f6feb?style=flat-square&logo=apple&logoColor=white)
+![Apple silicon](https://img.shields.io/badge/Apple-silicon-444?style=flat-square)
+![Swift 6](https://img.shields.io/badge/Swift-6-f05138?style=flat-square&logo=swift&logoColor=white)
+![No dependencies](https://img.shields.io/badge/dependencies-none-2da44e?style=flat-square)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screens-dark.png">
+  <img src="docs/screens-light.png" width="720" alt="Keydeck's Screens page: three Macs side by side, drawn to scale">
+</picture>
+
+</div>
+
+## Why Keydeck
+
+Apple's Universal Control is excellent, as long as every Mac is signed in to the same Apple Account. Keydeck is for the
+other desks: a work Mac next to a personal one, a shared studio machine, or anywhere you'd rather not sign in at all.
+
+## Features
+
+- **Follows your real desk.** Arrange your screens the way they physically stand. They are drawn to scale, so the pointer
+  crosses at the same height even between very different displays.
+- **Pairs in seconds.** Compare a six-digit code on both screens, once. Every connection after that is encrypted.
+- **Shares the clipboard.** Copy text or an image on one Mac and paste it on the next.
+- **Switches from the keyboard.** Jump straight to any Mac, or lock the pointer to one screen for games and full-screen apps.
+- **Locks and wakes together.** Lock your main Mac and the others lock too.
+- **Always lets you back.** If another Mac stops answering, control returns to yours within seconds.
+- **Stays out of the way.** A small native menu bar app, written in Swift with no third-party code.
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pairing-dark.png">
+  <img src="docs/pairing-light.png" width="49%" alt="Pairing two Macs by comparing a six-digit code">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/shortcuts-dark.png">
+  <img src="docs/shortcuts-light.png" width="49%" alt="The Shortcuts page, where every shortcut can be changed">
+</picture>
+</div>
+
+> [!NOTE]
+> **Keydeck is at an early stage.** Pairing, switching, the clipboard and recovery are covered by automated tests that run
+> several copies on one Mac. Control between separate physical Macs, including typing at the lock screen, still needs
+> real-world testing.
+
+## Get started
+
+### 1. Build it
+
+You need Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) and a free, self-made signing
+certificate, which lets macOS remember Keydeck's permissions between updates. To create it, open **Keychain Access** and choose
+**Certificate Assistant > Create a Certificate…**, with:
+
+| Field | Value |
+| --- | --- |
+| Name | `Keydeck Local Signing` |
+| Identity Type | Self-Signed Root |
+| Certificate Type | Code Signing |
+
+Then:
+
+```sh
+git clone https://github.com/rea-and/keydeck.git
+cd keydeck
+./build.sh deploy
+```
+
+This builds Keydeck, installs it in Applications and opens it. Choose **Main Mac**.
+
+### 2. Add your other Macs
+
+With Remote Login on (**System Settings > General > Sharing**), install over SSH:
+
+```sh
+./build.sh deploy macbook.local mini.local
+```
+
+Or copy `build/Keydeck.zip` over, unzip it and move Keydeck to Applications. If macOS blocks it, use
+**System Settings > Privacy & Security > Open Anyway**. On each of these Macs, choose **Receiver**.
+
+### 3. Pair
+
+Allow Accessibility on every Mac, and local network access if asked. On the main Mac, click **Pair** next to the other Mac,
+check that the codes match, and drag the screens into place.
 
 ## Shortcuts
 
-All can be changed on the Shortcuts page.
-
-| Shortcut | Does |
+| Shortcut | Action |
 | --- | --- |
-| Control-Option-Command-Escape | Returns to the main Mac and unlocks the pointer. Works even if the other Mac hangs. |
-| Control-Option-Command-L | Locks the pointer to the current screen |
-| Control-Option-Command-1, 2, … | Switches to a paired Mac |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Esc</kbd> | Return to the main Mac |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>L</kbd> | Lock the pointer to the current screen |
+| <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>1</kbd>, <kbd>2</kbd>, … | Switch to a paired Mac |
 
-Control also returns by itself when a receiver stops answering for about 2 seconds.
+You can change all of them in the app.
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph main ["Main Mac"]
+        A["Mouse and keyboard"] --> B{"Which Mac is<br>the pointer on?"}
+        B -->|this one| C["Your apps"]
+    end
+    subgraph receiver ["Receiver"]
+        D["Replay input"] --> E["Its apps"]
+    end
+    B -->|another one, encrypted| D
+```
+
+The main Mac decides where each event belongs before any app sees it. Events for another Mac are hidden from your own and sent
+straight across. Nothing passes through a server.
+
+## Privacy and security
+
+- **Pairing** uses a Curve25519 key exchange, confirmed by comparing the six-digit code on both screens.
+- **Connections** use TLS 1.2 with ECDHE-PSK and ChaCha20-Poly1305, so recorded traffic stays unreadable even if a key leaks later.
+- **Keys** are stored in the macOS keychain.
+- **What you type** is never logged.
+- **The clipboard** leaves out files, and anything password managers mark as private.
 
 ## Good to know
 
-- Requires macOS 14 or later on Apple silicon.
-- The clipboard (text and images, up to 64 MB) follows the pointer. Files and items marked private by
-  password managers are never sent. Recent macOS versions ask before an app reads the clipboard: allow
-  Keydeck under Privacy & Security > Paste from Other Apps.
+- Each Mac uses its own keyboard layout, so choose the same one everywhere.
 - Trackpad pinches and multi-finger swipes stay on the main Mac, because macOS has no public way to replay them.
-- Keydeck runs after you log in, so it cannot type at the login window after a restart.
-- Waking a Mac that is fully asleep needs "Wake for network access" on that Mac. Ethernet is more dependable than Wi-Fi.
-- If the pointer is invisible on a receiver that has no mouse of its own, turn on Mouse Keys there
-  (System Settings > Accessibility > Pointer Control).
-- Locking the screen and hiding the pointer use private macOS functions, which an update could change.
+- Keydeck starts after you log in, so it can't type at the login window after a restart.
+- macOS may ask before Keydeck reads the clipboard. To allow it for good, go to **Privacy & Security > Paste from Other Apps**.
+- To wake a Mac that is fully asleep, turn on **Wake for network access** on it. Ethernet is more dependable than Wi-Fi.
+- If the pointer is invisible on a Mac without its own mouse, turn on **Mouse Keys** there, under **Accessibility > Pointer Control**.
+- Keep every Mac on the same version of Keydeck.
+- Locking the screen and hiding the pointer rely on private macOS functions, which an update could change.
 
-## Security
+## Development
 
-Pairing uses a Curve25519 key exchange confirmed by a six-digit code on both screens. After that, each connection
-requires the shared secret (TLS 1.2, ECDHE-PSK with ChaCha20-Poly1305), which is kept in the keychain. What you type is
-never logged; a receiver only counts key presses while its screen is locked.
+```sh
+./build.sh                  # build and sign build/Keydeck.app
+./build.sh clean            # delete everything that was built
+cd Core && swift test       # run the unit tests
+```
 
-## Build and update
-
-    ./build.sh                          # build and sign build/Keydeck.app and build/Keydeck.zip
-    ./build.sh deploy                   # build, then install and open it on this Mac
-    ./build.sh deploy mini.local ...    # the same, and on other Macs over SSH
-    ./build.sh clean                    # delete everything that was built
-
-Keep all Macs on the same version. Settings, pairings and permissions survive an update.
-
-## Develop
-
-Needs Xcode, xcodegen and a code signing certificate named "Keydeck Local Signing" in the login keychain.
-
-- `Core/`: layout, switching logic, pairing, encrypted connections, clipboard. Test with `cd Core && swift test`.
-- `App/`: input capture and replay, the main and receiver controllers, and the interface.
-- `project.yml`: the source of `Keydeck.xcodeproj`. Edit this, not the project.
-- `scripts/rehearse.sh`: runs a main Mac and two receivers on one machine, using the debug build in `build/debug`:
-  `xcodebuild -project Keydeck.xcodeproj -scheme Keydeck -configuration Debug -derivedDataPath build/debug CODE_SIGNING_ALLOWED=NO build`
+`Core` holds the logic and its tests, `App` the system access and interface. [CLAUDE.md](CLAUDE.md) describes the architecture
+and the multi-Mac rehearsal in detail.
