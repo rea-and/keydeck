@@ -1,0 +1,433 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09B14239889E5D6D55BED2CD /* KeydeckCore in Frameworks */ = {isa = PBXBuildFile; productRef = 9A69C20D994EA5CAA985C6CA /* KeydeckCore */; };
+		0A8688B4EC96F23C5E11AA50 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7299D21BF0F0EA5756C945F5 /* RootView.swift */; };
+		1C8CDC6EC2F5A5F93A7E5697 /* ScreensPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FDBD9E2EA3C12927E9E4811 /* ScreensPage.swift */; };
+		35AD5CCB1FC41091D699CB56 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F620A998877BC5A2CAEF5A9A /* Assets.xcassets */; };
+		40C4235C53EFA43B4A507154 /* Bonjour.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE52BC56D8660B5DA2CEAFBE /* Bonjour.swift */; };
+		579073899325AB115DA8B720 /* EventTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52809CAF796623E4FF6FB79 /* EventTap.swift */; };
+		5C16615425C442C460E41B71 /* KeydeckApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1210FD333EF7AA72514C3C2 /* KeydeckApp.swift */; };
+		8F535AE9B136E1200D4F80CD /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = A371FC55B7DA5C0A321F3A08 /* Store.swift */; };
+		AA0BFA7C2F388507E56D649A /* ReceiverController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B8A8B138C22419B510ACD42 /* ReceiverController.swift */; };
+		ADF8710AE385E6B1EADDC8D0 /* MenuContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0067E6600E5F0665BC2DD87E /* MenuContent.swift */; };
+		BDE165B2816A6F3C3BCBCB2E /* Rehearsal.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE51E58DD14DD2FA433A3B55 /* Rehearsal.swift */; };
+		CFD71958BDE3D1056FF77070 /* MainController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75E620D5E9AA6323E1AAAB51 /* MainController.swift */; };
+		D0D574E6807CC63C90060D05 /* OtherPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7E27A3A1F53D68BA7BA6B85 /* OtherPages.swift */; };
+		DBCBD507BE648C9F73E51805 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = 925C90EBA81153CE324CDB27 /* Session.swift */; };
+		F170F8C47FAF3B0809A77FBB /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9A88959F1844B887E2B2B26 /* AppModel.swift */; };
+		F592A75C738F9C494168E5D6 /* Pointer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5978D072AB440A2FB0D522E /* Pointer.swift */; };
+		F9E3FAD79B9702C87AA11E58 /* ShortcutsPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2124474C1B3494A76C8A4D91 /* ShortcutsPage.swift */; };
+		F9F585FC129D50EEF1F73929 /* HUD.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF5274FD633834547A132B0E /* HUD.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0067E6600E5F0665BC2DD87E /* MenuContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuContent.swift; sourceTree = "<group>"; };
+		1FDBD9E2EA3C12927E9E4811 /* ScreensPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreensPage.swift; sourceTree = "<group>"; };
+		2124474C1B3494A76C8A4D91 /* ShortcutsPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsPage.swift; sourceTree = "<group>"; };
+		3B8A8B138C22419B510ACD42 /* ReceiverController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiverController.swift; sourceTree = "<group>"; };
+		6314AA5D836BC3C3E5E425BB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7299D21BF0F0EA5756C945F5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		75E620D5E9AA6323E1AAAB51 /* MainController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainController.swift; sourceTree = "<group>"; };
+		8C4ED3781DB386D7E6E86CE9 /* Core */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Core; path = Core; sourceTree = SOURCE_ROOT; };
+		925C90EBA81153CE324CDB27 /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		A371FC55B7DA5C0A321F3A08 /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		A442EBF7CAC2F9D25CE8E982 /* Keydeck.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Keydeck.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AE52BC56D8660B5DA2CEAFBE /* Bonjour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bonjour.swift; sourceTree = "<group>"; };
+		B52809CAF796623E4FF6FB79 /* EventTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventTap.swift; sourceTree = "<group>"; };
+		B7E27A3A1F53D68BA7BA6B85 /* OtherPages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtherPages.swift; sourceTree = "<group>"; };
+		CE51E58DD14DD2FA433A3B55 /* Rehearsal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rehearsal.swift; sourceTree = "<group>"; };
+		CF5274FD633834547A132B0E /* HUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUD.swift; sourceTree = "<group>"; };
+		D1210FD333EF7AA72514C3C2 /* KeydeckApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeydeckApp.swift; sourceTree = "<group>"; };
+		E5978D072AB440A2FB0D522E /* Pointer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pointer.swift; sourceTree = "<group>"; };
+		F620A998877BC5A2CAEF5A9A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F9A88959F1844B887E2B2B26 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3BF95CAB057C842BB110FC9D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09B14239889E5D6D55BED2CD /* KeydeckCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2466291B670CFA62BC832DBF /* System */ = {
+			isa = PBXGroup;
+			children = (
+				B52809CAF796623E4FF6FB79 /* EventTap.swift */,
+				E5978D072AB440A2FB0D522E /* Pointer.swift */,
+				CE51E58DD14DD2FA433A3B55 /* Rehearsal.swift */,
+				925C90EBA81153CE324CDB27 /* Session.swift */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		2688EAD9AAB57855DDBBE77E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A442EBF7CAC2F9D25CE8E982 /* Keydeck.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		361687A6670599D22E3C84AE /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CF5274FD633834547A132B0E /* HUD.swift */,
+				0067E6600E5F0665BC2DD87E /* MenuContent.swift */,
+				B7E27A3A1F53D68BA7BA6B85 /* OtherPages.swift */,
+				7299D21BF0F0EA5756C945F5 /* RootView.swift */,
+				1FDBD9E2EA3C12927E9E4811 /* ScreensPage.swift */,
+				2124474C1B3494A76C8A4D91 /* ShortcutsPage.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3E4F14FB2BD3C9A9E969942A /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F620A998877BC5A2CAEF5A9A /* Assets.xcassets */,
+				6314AA5D836BC3C3E5E425BB /* Info.plist */,
+				D1210FD333EF7AA72514C3C2 /* KeydeckApp.swift */,
+				89DC20E73AE3AADCC15B6FD8 /* Model */,
+				2466291B670CFA62BC832DBF /* System */,
+				361687A6670599D22E3C84AE /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		89DC20E73AE3AADCC15B6FD8 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				F9A88959F1844B887E2B2B26 /* AppModel.swift */,
+				AE52BC56D8660B5DA2CEAFBE /* Bonjour.swift */,
+				75E620D5E9AA6323E1AAAB51 /* MainController.swift */,
+				3B8A8B138C22419B510ACD42 /* ReceiverController.swift */,
+				A371FC55B7DA5C0A321F3A08 /* Store.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		9C7BB087A175715688907158 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				8C4ED3781DB386D7E6E86CE9 /* Core */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		FC60A1163ABF2A08F5496B24 = {
+			isa = PBXGroup;
+			children = (
+				3E4F14FB2BD3C9A9E969942A /* App */,
+				9C7BB087A175715688907158 /* Packages */,
+				2688EAD9AAB57855DDBBE77E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		7E3E433C811CC9CABE1FA0B6 /* Keydeck */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 35860409D854203F997F6926 /* Build configuration list for PBXNativeTarget "Keydeck" */;
+			buildPhases = (
+				CDB734C8749E1C938EBD784F /* Sources */,
+				48178DE12F2C10D68B0F9205 /* Resources */,
+				3BF95CAB057C842BB110FC9D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Keydeck;
+			packageProductDependencies = (
+				9A69C20D994EA5CAA985C6CA /* KeydeckCore */,
+			);
+			productName = Keydeck;
+			productReference = A442EBF7CAC2F9D25CE8E982 /* Keydeck.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		69275C435EBB0864D17EDE7B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					7E3E433C811CC9CABE1FA0B6 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 81A9F06CC93AB444F2714383 /* Build configuration list for PBXProject "Keydeck" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FC60A1163ABF2A08F5496B24;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				59163B3C7FB6444867591C90 /* XCLocalSwiftPackageReference "Core" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 2688EAD9AAB57855DDBBE77E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				7E3E433C811CC9CABE1FA0B6 /* Keydeck */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		48178DE12F2C10D68B0F9205 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35AD5CCB1FC41091D699CB56 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CDB734C8749E1C938EBD784F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F170F8C47FAF3B0809A77FBB /* AppModel.swift in Sources */,
+				40C4235C53EFA43B4A507154 /* Bonjour.swift in Sources */,
+				579073899325AB115DA8B720 /* EventTap.swift in Sources */,
+				F9F585FC129D50EEF1F73929 /* HUD.swift in Sources */,
+				5C16615425C442C460E41B71 /* KeydeckApp.swift in Sources */,
+				CFD71958BDE3D1056FF77070 /* MainController.swift in Sources */,
+				ADF8710AE385E6B1EADDC8D0 /* MenuContent.swift in Sources */,
+				D0D574E6807CC63C90060D05 /* OtherPages.swift in Sources */,
+				F592A75C738F9C494168E5D6 /* Pointer.swift in Sources */,
+				AA0BFA7C2F388507E56D649A /* ReceiverController.swift in Sources */,
+				BDE165B2816A6F3C3BCBCB2E /* Rehearsal.swift in Sources */,
+				0A8688B4EC96F23C5E11AA50 /* RootView.swift in Sources */,
+				1C8CDC6EC2F5A5F93A7E5697 /* ScreensPage.swift in Sources */,
+				DBCBD507BE648C9F73E51805 /* Session.swift in Sources */,
+				F9E3FAD79B9702C87AA11E58 /* ShortcutsPage.swift in Sources */,
+				8F535AE9B136E1200D4F80CD /* Store.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		39528972F849A05360122CEA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Keydeck Local Signing";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rea-and.keydeck";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		5FAE46E7E1163BDE5A9BB6F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6438CFB7B1E360435AB30876 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Keydeck Local Signing";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = NO;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rea-and.keydeck.debug";
+				SDKROOT = macosx;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		840571C76B71EDFC27054B98 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		35860409D854203F997F6926 /* Build configuration list for PBXNativeTarget "Keydeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6438CFB7B1E360435AB30876 /* Debug */,
+				39528972F849A05360122CEA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		81A9F06CC93AB444F2714383 /* Build configuration list for PBXProject "Keydeck" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5FAE46E7E1163BDE5A9BB6F9 /* Debug */,
+				840571C76B71EDFC27054B98 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		59163B3C7FB6444867591C90 /* XCLocalSwiftPackageReference "Core" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Core;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		9A69C20D994EA5CAA985C6CA /* KeydeckCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KeydeckCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 69275C435EBB0864D17EDE7B /* Project object */;
+}

@@ -1,0 +1,37 @@
+name: Keydeck
+options:
+  bundleIdPrefix: com.rea-and
+  deploymentTarget:
+    macOS: "14.0"
+packages:
+  KeydeckCore:
+    path: Core
+targets:
+  Keydeck:
+    type: application
+    platform: macOS
+    sources: [App]
+    dependencies:
+      - package: KeydeckCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "2"
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.utilities
+        NSLocalNetworkUsageDescription: Keydeck finds your other Macs on this network and sends them your mouse and keyboard input.
+        NSBonjourServices: [_keydeck._tcp, _keydeck-pair._tcp]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rea-and.keydeck
+        SWIFT_VERSION: "6.0"
+        ARCHS: arm64
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: Keydeck Local Signing
+        ENABLE_HARDENED_RUNTIME: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        # Its own identity, so a development copy never shares permissions or settings with the real one.
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: com.rea-and.keydeck.debug
