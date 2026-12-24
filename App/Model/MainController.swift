@@ -125,7 +125,7 @@ final class MainController {
         if let link = connections[id], link.isReady {
             link.peer?.send(.wakeScreen)
         } else {
-            WakeOnLAN.wake(mac.hardwareAddresses)
+            Session.wakeOverNetwork(mac.hardwareAddresses)
             wakesUntil = Date().addingTimeInterval(60)
         }
     }
@@ -465,7 +465,7 @@ final class MainController {
         wakesUntil = Date().addingTimeInterval(60)
         sendToAll(.wakeScreen)
         let sleeping = macs.filter { connections[$0.id]?.isReady != true }.flatMap(\.hardwareAddresses)
-        WakeOnLAN.wake(sleeping)
+        Session.wakeOverNetwork(sleeping)
     }
 
     #if DEBUG

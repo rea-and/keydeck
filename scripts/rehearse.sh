@@ -2,6 +2,7 @@
 # Runs one main Mac and two receivers on this machine and checks pairing, switching, clipboard,
 # reconnecting and unpairing. Uses the debug build, which fakes all effects on the real system.
 # Usage: scripts/rehearse.sh [folder for screenshots]
+# Set APPEARANCE=light for light screenshots on a Mac in dark mode.
 set -uo pipefail
 cd "${0:a:h}/.."
 app="$PWD/build/debug/Build/Products/Debug/Keydeck.app"
@@ -29,17 +30,34 @@ case "window":
     }
     let own = list.filter { ($0[kCGWindowOwnerPID as String] as? Int) == Int(a[2]) && $0[kCGWindowLayer as String] as? Int == 0 }
     if let window = own.max(by: { area($0) < area($1) }) { print(window[kCGWindowNumber as String]!) }
+case "captures":
+    // Whether any of these processes has an event tap.
+    var count: UInt32 = 0
+    CGGetEventTapList(0, nil, &count)
+    var taps = [CGEventTapInformation](repeating: CGEventTapInformation(), count: Int(count))
+    CGGetEventTapList(count, &taps, &count)
+    let pids = Set(a.dropFirst(2).compactMap { pid_t($0) })
+    exit(taps.prefix(Int(count)).contains { pids.contains($0.tappingProcess) } ? 0 : 1)
 default: break
 }
 SWIFT
 swiftc -o $work/tool $work/tool.swift || exit 1
 typeset -A pids
+# Width and height in points, then in millimetres: a wide monitor, a laptop and a desktop monitor.
+typeset -A displays=($main "3440 1440 800 335" $book "1512 982 302 196" $mini "1920 1080 531 299")
+appearance=()
+[[ ${APPEARANCE:-} == light ]] && appearance=(-NSRequiresAquaSystemAppearance YES)
 
 launch() {
-  "$app/Contents/MacOS/Keydeck" >> $work/$1.log 2>&1 &
+  "$app/Contents/MacOS/Keydeck" $appearance >> $work/$1.log 2>&1 &
   pids[$1]="${!}"
 }
-run() { KEYDECK_PROFILE=$1 launch $1 }
+# Must never happen: these copies would take over the real mouse and keyboard.
+stop_if_capturing() {
+  $work/tool captures $pids || return 0
+  echo "STOPPED: a rehearsal copy is capturing real input"; exit 2
+}
+run() { KEYDECK_PROFILE=$1 KEYDECK_DISPLAY=$displays[$1] launch $1 }
 tell() { $work/tool tell $1 "$2" }
 logs() { cat $work/$1.log }
 shot() { [[ -n $shots ]] && screencapture -x -o -l "$($work/tool window ${pids[$1]})" "$shots/$2.png" }
@@ -64,18 +82,22 @@ finish() {
   rm -rf $work
 }
 trap finish EXIT
+# Also clean up when stopped early, so no copy is left running.
+trap 'exit 130' INT TERM HUP
 
+# Always photograph the default window size.
+defaults delete com.rea-and.keydeck.debug "NSWindow Frame Main" 2>/dev/null
 for name in $main $receivers; do forget $name; $work/tool copy $name "empty"; run $name; done
 sleep 1.5; shot $main welcome
 tell $main "role main"; for name in $receivers; do tell $name "role receiver"; done
-sleep 2
+sleep 2; stop_if_capturing
 for name in $receivers; do
   tell $main "pair $name"; sleep 1
   [[ $name == $book ]] && { shot $main pairing; shot $name pairing-receiver }
   tell $main confirm; tell $name confirm
   check "$name pairs and connects" "logs $main | grep -q 'Connected to $name'" || report
 done
-tell $main "above $mini"; sleep 0.8; shot $main screens; shot $book receiver
+tell $main "left $mini"; sleep 0.8; shot $main screens; shot $book receiver
 [[ -n $shots ]] && for page in shortcuts general activity; do tell $main "page $page"; sleep 0.4; shot $main $page; done
 
 for round in {1..4}; do
@@ -88,6 +110,7 @@ for round in {1..4}; do
   $work/tool copy $book "late $round"
   check "round $round: a late copy still arrives" "[[ \$($work/tool paste $main) == 'late $round' ]]" || true
 done
+stop_if_capturing
 tell $main lock
 check "receivers lock with $main" "logs $book | grep -q 'Locking' && logs $mini | grep -q 'Locking'"
 

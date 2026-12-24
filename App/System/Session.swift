@@ -7,12 +7,28 @@ import SystemConfiguration
 /// Facts about this Mac and the logged-in session.
 enum Session {
     static var isScreenLocked: Bool {
+        #if DEBUG
+        if Rehearsal.isActive { return false }
+        #endif
         let session = CGSessionCopyCurrentDictionary() as? [String: Any]
         return session?["CGSSessionScreenIsLocked"] as? Bool ?? false
     }
 
     /// Some password fields switch this on, which hides the keyboard from every other app.
-    static var isSecureInputActive: Bool { IsSecureEventInputEnabled() }
+    static var isSecureInputActive: Bool {
+        #if DEBUG
+        if Rehearsal.isActive { return false }
+        #endif
+        return IsSecureEventInputEnabled()
+    }
+
+    /// Replays an event from the main Mac on this one.
+    static func post(_ event: CGEvent) {
+        #if DEBUG
+        if Rehearsal.isActive { return }
+        #endif
+        event.post(tap: .cghidEventTap)
+    }
 
     static var hasAccessibility: Bool {
         #if DEBUG
@@ -36,6 +52,9 @@ enum Session {
 
     /// Online rather than active displays, so a Mac whose screen is asleep still has a layout.
     static var desktop: Desktop {
+        #if DEBUG
+        if let desktop = Rehearsal.desktop { return desktop }
+        #endif
         var ids = [CGDirectDisplayID](repeating: 0, count: 16)
         var count: UInt32 = 0
         guard CGGetOnlineDisplayList(UInt32(ids.count), &ids, &count) == .success else { return Desktop(displays: []) }
@@ -64,8 +83,18 @@ enum Session {
         }
     }
 
+    static func wakeOverNetwork(_ hardwareAddresses: [String]) {
+        #if DEBUG
+        if Rehearsal.isActive { return }
+        #endif
+        WakeOnLAN.wake(hardwareAddresses)
+    }
+
     /// Turns the screen on, or keeps it on, as if someone touched this Mac.
     static func declareActivity() {
+        #if DEBUG
+        if Rehearsal.isActive { return }
+        #endif
         let assertion = activityAssertion
         assertion.withLock { id in
             _ = IOPMAssertionDeclareUserActivity("Keydeck input" as CFString, kIOPMUserActiveLocal, &id)

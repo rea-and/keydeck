@@ -20,8 +20,7 @@ final class ReceiverController {
     /// Connections that have not proved they are paired yet.
     @ObservationIgnored private var candidates: [Peer] = []
     @ObservationIgnored private var peer: Peer?
-    @ObservationIgnored private let injector = Injector(post: { $0.post(tap: .cghidEventTap) },
-                                                        onActivity: { Session.declareActivity() })
+    @ObservationIgnored private let injector = Injector(post: { Session.post($0) }, onActivity: { Session.declareActivity() })
     @ObservationIgnored private var desktop = Session.desktop
     @ObservationIgnored private var status = ReceiverStatus(canInject: false, screenLocked: false)
     @ObservationIgnored private var keyPressesWhenLocked = 0

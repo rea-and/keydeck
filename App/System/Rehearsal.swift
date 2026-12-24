@@ -2,11 +2,20 @@
 import AppKit
 import KeydeckCore
 
-/// Lets several development copies act as different Macs on one machine, without touching the real
-/// pointer, clipboard or lock screen. See scripts/rehearse.sh. Not part of release builds.
+/// Lets several development copies act as different Macs on one machine. While active, nothing may
+/// capture or post input, or touch the real clipboard, lock screen or network: every function that
+/// does so checks `isActive` itself. See scripts/rehearse.sh. Not part of release builds.
 enum Rehearsal {
     static let profile = ProcessInfo.processInfo.environment["KEYDECK_PROFILE"]
     static var isActive: Bool { profile != nil }
+
+    /// A made-up display, given as "width height widthInMillimetres heightInMillimetres".
+    static let desktop: Desktop? = {
+        let numbers = (ProcessInfo.processInfo.environment["KEYDECK_DISPLAY"] ?? "").split(separator: " ").compactMap { Double($0) }
+        guard isActive, numbers.count == 4 else { return nil }
+        return Desktop(displays: [Display(frame: CGRect(x: 0, y: 0, width: numbers[0], height: numbers[1]),
+                                          millimeters: CGSize(width: numbers[2], height: numbers[3]))])
+    }()
 
     static func start(_ model: AppModel, setPage: @escaping @MainActor (String) -> Void) {
         guard let profile else { return }

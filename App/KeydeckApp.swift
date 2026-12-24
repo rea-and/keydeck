@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             window.title = "Keydeck"
             window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
             window.toolbarStyle = .unified
-            window.setContentSize(NSSize(width: 820, height: 640))
+            window.setContentSize(NSSize(width: 820, height: 720))
             window.isReleasedWhenClosed = false
             window.delegate = self
             window.center()

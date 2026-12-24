@@ -17,6 +17,10 @@ final class EventTap: @unchecked Sendable {
 
     /// Fails without the Accessibility permission.
     init?(engine: InputEngine) {
+        #if DEBUG
+        // Not left to the missing permission: copies started from a terminal inherit the terminal's.
+        if Rehearsal.isActive { return nil }
+        #endif
         let types: [CGEventType] = [
             .mouseMoved, .leftMouseDown, .leftMouseUp, .leftMouseDragged,
             .rightMouseDown, .rightMouseUp, .rightMouseDragged,

@@ -11,7 +11,7 @@ Usage: ./build.sh [command]
 
   build              Build and sign build/Keydeck.app and build/Keydeck.zip (default)
   deploy [mac ...]   Build, then install and open Keydeck on this Mac and on each Mac named,
-                     for example: ./build.sh deploy mini.local andrea@macbook.local
+                     for example: ./build.sh deploy mini.local user@macbook.local
                      The other Macs need Remote Login (System Settings > General > Sharing).
   clean              Delete everything that was built
   help               Show this text

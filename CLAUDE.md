@@ -17,7 +17,7 @@ cd Core && swift test --filter SwitchboardTests/crossingHandsOverAndComesBack  #
 
 # End-to-end rehearsal: one main and two receivers as separate processes on this machine
 xcodebuild -project Keydeck.xcodeproj -scheme Keydeck -configuration Debug -derivedDataPath build/debug CODE_SIGNING_ALLOWED=NO build
-scripts/rehearse.sh [screenshot-folder]    # SUFFIX=1 scripts/rehearse.sh lets several run at once
+scripts/rehearse.sh [screenshot-folder]    # SUFFIX=1 lets several run at once, APPEARANCE=light for light screenshots
 ```
 
 - `Keydeck.xcodeproj` is generated from `project.yml`. Edit the latter, and run `xcodegen generate` after adding or removing files in `App/` (`build.sh` does this, plain `xcodebuild` does not).
@@ -44,7 +44,8 @@ scripts/rehearse.sh [screenshot-folder]    # SUFFIX=1 scripts/rehearse.sh lets s
 
 ## Testing limits
 
-- `Rehearsal` (debug builds only) fakes the pointer, clipboard, lock screen and Accessibility permission, but only when `KEYDECK_PROFILE` is set, as `rehearse.sh` does. A debug build started without it acts on the real system.
+- `Rehearsal` (debug builds only) is active when `KEYDECK_PROFILE` is set, as `rehearse.sh` does. A debug build started without it acts on the real system.
+- In a rehearsal, every function that captures or posts input, locks, wakes or uses the clipboard must check `Rehearsal.isActive` itself. Never count on a missing permission: copies started from a terminal inherit its Accessibility permission and would take over the real mouse and keyboard. `rehearse.sh` stops if a copy owns an event tap.
 - Neither the unit tests nor the rehearsal cover `EventTap`, `ParkedPointer`, real event injection, typing at the lock screen, `Session.lockScreen` or waking a sleeping Mac. Those need two Macs.
 - Swift Testing macros cannot call mutating methods, so tests wrap structs like `Switchboard` in a small class.
 - Locking the screen and hiding the pointer in the background use private functions looked up with `dlsym`. Keep their fallbacks.
