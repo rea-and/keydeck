@@ -149,3 +149,7 @@ cd Core && swift test       # run the unit tests
 
 `Core` holds the logic and its tests, `App` the system access and interface. [CLAUDE.md](CLAUDE.md) describes the architecture
 and the multi-Mac rehearsal in detail.
+
+## License
+
+[MIT](LICENSE)
