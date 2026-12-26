@@ -8,6 +8,7 @@ Keydeck is a native macOS menu bar app: one **main** Mac's mouse and keyboard co
 
 ```sh
 ./build.sh                         # release build, signed: build/Keydeck.app and build/Keydeck.zip
+./build.sh dmg                     # build, then package build/Keydeck-<version>.dmg for a GitHub release
 ./build.sh deploy [mac.local ...]  # build, then install and open here and on other Macs over SSH
 ./build.sh clean
 

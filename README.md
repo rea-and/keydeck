@@ -55,7 +55,18 @@ other desks: a work Mac next to a personal one, a shared studio machine, or anyw
 
 ## Get started
 
-### 1. Build it
+### 1. Install it
+
+Download the DMG from the [latest release](https://github.com/rea-and/keydeck/releases/latest), open it and drag Keydeck to
+Applications on every Mac. It is not notarized by Apple, so macOS blocks it the first time: go to
+**System Settings > Privacy & Security** and click **Open Anyway**.
+
+Choose **Main Mac** on the Mac with the mouse and keyboard, and **Receiver** on the others. Then go to [Pair](#2-pair).
+
+<details>
+<summary><b>Or build it yourself</b></summary>
+
+<br>
 
 You need Xcode, [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) and a free, self-made signing
 certificate, which lets macOS remember Keydeck's permissions between updates. To create it, open **Keychain Access** and choose
@@ -75,20 +86,19 @@ cd keydeck
 ./build.sh deploy
 ```
 
-This builds Keydeck, installs it in Applications and opens it. Choose **Main Mac**.
+This builds Keydeck, installs it in Applications and opens it.
 
-### 2. Add your other Macs
-
-With Remote Login on (**System Settings > General > Sharing**), install over SSH:
+To install it on your other Macs over SSH, turn on Remote Login there (**System Settings > General > Sharing**), then run:
 
 ```sh
 ./build.sh deploy macbook.local mini.local
 ```
 
-Or copy `build/Keydeck.zip` over, unzip it and move Keydeck to Applications. If macOS blocks it, use
-**System Settings > Privacy & Security > Open Anyway**. On each of these Macs, choose **Receiver**.
+If you replace the downloaded app with your own build, or the other way round, macOS asks for its permissions again.
 
-### 3. Pair
+</details>
+
+### 2. Pair
 
 Allow Accessibility on every Mac, and local network access if asked. On the main Mac, click **Pair** next to the other Mac,
 check that the codes match, and drag the screens into place.
@@ -143,6 +153,7 @@ straight across. Nothing passes through a server.
 
 ```sh
 ./build.sh                  # build and sign build/Keydeck.app
+./build.sh dmg              # build and package build/Keydeck-<version>.dmg
 ./build.sh clean            # delete everything that was built
 cd Core && swift test       # run the unit tests
 ```

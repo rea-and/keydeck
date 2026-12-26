@@ -10,6 +10,7 @@ usage() {
 Usage: ./build.sh [command]
 
   build              Build and sign build/Keydeck.app and build/Keydeck.zip (default)
+  dmg                Build, then package build/Keydeck-<version>.dmg for a release
   deploy [mac ...]   Build, then install and open Keydeck on this Mac and on each Mac named,
                      for example: ./build.sh deploy mini.local user@macbook.local
                      The other Macs need Remote Login (System Settings > General > Sharing).
@@ -47,6 +48,23 @@ build() {
   codesign --verify --strict build/Keydeck.app
   ditto -c -k --keepParent build/Keydeck.app build/Keydeck.zip
   print "Built build/Keydeck.app and build/Keydeck.zip"
+}
+
+dmg() {
+  local version image staging
+  build
+  version=$(plutil -extract CFBundleShortVersionString raw build/Keydeck.app/Contents/Info.plist)
+  image="build/Keydeck-$version.dmg"
+  staging=build/dmg
+  rm -rf "$staging" "$image"
+  mkdir -p "$staging"
+  ditto build/Keydeck.app "$staging/Keydeck.app"
+  ln -s /Applications "$staging/Applications"
+  hdiutil create -volname "Keydeck $version" -srcfolder "$staging" -fs HFS+ -format UDZO "$image" \
+    >> build/build.log 2>&1 || fail "Packaging failed. Full log: build/build.log"
+  rm -rf "$staging"
+  hdiutil verify -quiet "$image" || fail "$image is damaged."
+  print "Built $image"
 }
 
 # Runs on the Mac being installed to, with Keydeck.zip as its input. The old copy is only
@@ -103,7 +121,7 @@ clean() {
 command=${1:-build}
 (( $# )) && shift
 case $command in
-  build|clean) (( $# == 0 )) || fail "$command takes no arguments"; $command ;;
+  build|dmg|clean) (( $# == 0 )) || fail "$command takes no arguments"; $command ;;
   deploy) deploy "$@" ;;
   help|-h|--help) usage ;;
   *) usage >&2; fail "Unknown command: $command" ;;
